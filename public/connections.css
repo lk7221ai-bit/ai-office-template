@@ -1,0 +1,105 @@
+.connection-heading { margin: 2px 0 var(--space-6); }
+.connection-heading h1 { font-size: clamp(30px, 4.5vw, 43px); line-height: 1.16; }
+.connection-heading p { color: var(--muted); font-size: 15px; line-height: 1.6; margin-top: var(--space-2); }
+.connection-plan { background: linear-gradient(115deg, #142837, #12202e); padding: 12px var(--space-4); }
+.connection-plan-head, .connection-roster-head, .connection-detail-head, .connection-entry-info, .connection-member-head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+}
+.connection-plan-items, .connection-statuses { display: grid; gap: var(--space-2); margin: var(--space-2) 0; }
+.connection-plan-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.connection-plan-items > div, .connection-statuses > div {
+  border: 1px solid #2d4051; border-radius: var(--radius-sm); background: #0d1824; padding: 8px 10px; min-width: 0;
+}
+.connection-plan-items dt, .connection-statuses dt { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.connection-plan-items dd, .connection-statuses dd {
+  margin: 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere;
+}
+.connection-plan-items dd.connection-meta, .connection-statuses dd.connection-meta {
+  margin-top: 3px; color: var(--quiet); font-size: 11px;
+}
+.connection-meta { color: var(--quiet); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+
+.connection-roster-head { margin: 19px 0 10px; }
+.connection-mode { display: flex; gap: 4px; }
+.connection-mode [aria-pressed="true"], .connection-service-button[aria-pressed="true"] {
+  background: #18333b; border-color: #355c5b; color: var(--text);
+}
+.connection-grid { display: grid; grid-template-columns: minmax(200px, 257px) minmax(0, 1fr); gap: 12px; align-items: start; }
+.connection-services, .connection-detail { padding: var(--space-3); }
+.connection-services h2 { font-size: 15px; padding: 4px 6px 10px; }
+.connection-service-list { display: grid; gap: 4px; }
+.connection-service-button {
+  min-height: 46px; padding: 5px 9px; width: 100%; text-align: left; display: flex; align-items: center;
+  justify-content: space-between; gap: 8px; background: #131f2d; border: 1px solid transparent; border-radius: var(--radius-sm);
+}
+.connection-service-button > span:first-child { display: grid; gap: 3px; }
+.connection-service-button strong { font-size: 13px; }
+.connection-service-button small { color: var(--muted); font-size: 11px; }
+.connection-picker { display: none; }
+.connection-detail { padding: var(--space-4); }
+.connection-detail-head { margin-bottom: var(--space-2); }
+.connection-detail-head h2 { font-size: 22px; }
+.connection-detail-head p, .connection-member-head p { margin-top: 3px; color: var(--muted); font-size: 13px; }
+.connections-page .primary, .connection-dialog .primary { border: 0; white-space: nowrap; }
+.connection-entry-info {
+  padding: 8px 10px; margin-bottom: var(--space-3); border-left: 2px solid #477d77; border-radius: var(--radius-sm);
+  background: #162734; font-size: 13px;
+}
+.connection-entry-info p { color: var(--quiet); font-size: 11px; margin-top: 3px; }
+.connection-member-list { display: grid; gap: var(--space-2); }
+.connection-member { background: #16222f; border: 1px solid #2b3c4d; border-radius: var(--radius-md); padding: var(--space-3); }
+.connection-member-head { justify-content: start; }
+.connection-member-head > div { flex: 1; min-width: 0; }
+.connection-member-head h3 { font-size: 16px; overflow-wrap: anywhere; }
+.connection-statuses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.connection-open { display: inline-flex; align-items: center; gap: 6px; }
+.connection-open .icon { width: 16px; height: 16px; color: var(--accent); }
+.connection-empty, .connection-feedback { color: var(--muted); font-size: 13px; line-height: 1.6; padding: var(--space-3); }
+.connection-feedback:empty { padding: 0; }
+
+.connection-dialog > p, .connection-dialog > ol, .connection-dialog > div { margin-top: var(--space-3); }
+.connection-dialog > p, .connection-steps { color: var(--muted); font-size: 14px; line-height: 1.65; }
+.connection-steps { margin: 0; padding-inline-start: 20px; }
+.connection-source-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.connection-dialog .chat-controls { flex-wrap: wrap; justify-content: end; }
+.connection-form { display: grid; gap: var(--space-3); }
+.connection-form [data-form-result]:empty { display: none; }
+.connection-form input, .connection-form select, .connection-picker select {
+  display: block; width: 100%; min-width: 0; min-height: 44px; border: 1px solid #38516b; border-radius: var(--radius-sm);
+  padding: 7px 9px; color: var(--text); font: inherit; background: #0d1724;
+}
+@media (hover: hover) {
+  .connection-service-button:hover { border-color: #416961; }
+}
+@media (max-width: 640px) {
+  .topbar nav { grid-template-columns: .8fr 1fr 1.45fr .8fr .78fr .8fr; }
+  .topbar nav a { padding-inline: 1px; }
+  .connection-heading { margin-bottom: var(--space-4); }
+  .connection-heading h1 { font-size: 30px; }
+  .connection-heading p { font-size: 13px; }
+  .connection-plan { padding-inline: var(--space-3); }
+  .connection-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .connection-services h2, .connection-service-list { display: none; }
+  .connection-picker { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; font-size: 13px; }
+  .connection-detail { padding: var(--space-3); }
+  .connection-member { padding: 9px; }
+  .connection-statuses { gap: 4px; }
+  .connection-statuses > div { padding: 6px; }
+  .connection-statuses dd { font-size: 12px; }
+}
+@media (max-width: 350px) {
+  .topbar nav a { font-size: 11px; }
+  .connection-statuses { grid-template-columns: minmax(0, 1fr); }
+}
+
+.connection-plan-summary {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; cursor: pointer; min-height: 42px;
+  list-style: none;
+}
+.connection-plan-summary::-webkit-details-marker { display: none; }
+.connection-plan-summary::after { content: "+"; margin-inline-start: auto; color: var(--accent); }
+.connection-plan[open] .connection-plan-summary::after { content: "−"; }
+.connection-plan-head { justify-content: end; }
+@media (max-width: 640px) {
+  .connection-form input, .connection-form select, .connection-picker select { font-size: 16px; }
+}

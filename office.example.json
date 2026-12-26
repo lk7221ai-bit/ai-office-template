@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mode": "local",
+  "adapter": "none",
+  "focus": null,
+  "members": [
+    { "id": "sample-planner", "name": "範例規劃員", "role": "規劃", "group": "cloud", "agentId": null },
+    { "id": "sample-reviewer", "name": "範例檢查員", "role": "檢查", "group": "local", "agentId": null }
+  ],
+  "devices": [
+    { "id": "sample-device", "name": "範例裝置", "group": "local", "deviceId": null, "memberId": "sample-reviewer" }
+  ],
+  "tasks": [],
+  "notes": []
+}

@@ -1,0 +1,22 @@
+{
+  "name": "ai-office-public-template",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "scan": "node scripts/public-files.mjs scan",
+    "sha:write": "node scripts/public-files.mjs write",
+    "sha:verify": "node scripts/public-files.mjs verify",
+    "test:browser": "node scripts/check-layout.mjs",
+    "chat": "node scripts/chatctl.mjs",
+    "bot": "node scripts/bot-example.mjs",
+    "pack:public": "node scripts/public-files.mjs pack",
+    "mail": "node scripts/mailctl.mjs"
+  },
+  "license": "MIT"
+}

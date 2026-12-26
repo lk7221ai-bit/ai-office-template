@@ -1,0 +1,9 @@
+/office.local.json
+/observations.local.json
+/.qa/
+/node_modules/
+.env
+.env.*
+.DS_Store
+/.chat-local/
+/.release/

@@ -1,0 +1,29 @@
+.mail-grid { display: grid; grid-template-columns: minmax(210px, 310px) minmax(0, 1fr); align-items: start; gap: 14px; }
+.mail-panel { padding: var(--space-4); }
+.mail-panel > h2 { margin-bottom: var(--space-2); }
+.mail-panel > p, .mail-form p, .mail-roster { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.mail-form, .mail-reply { display: grid; gap: var(--space-3); }
+.mail-form label, .mail-reply label, .mail-room { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
+.mail-page textarea, .mail-page select, .mail-page input { min-height: 44px; min-width: 0; width: 100%; background: #0d1824; border: 1px solid #38516b; border-radius: 8px; padding: 8px 10px; color: var(--text); font: inherit; }
+.mail-page textarea { resize: vertical; }
+.mail-page .primary { border: 0; justify-self: start; }
+.mail-title, .mail-actions, .mail-badges { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.mail-title { justify-content: space-between; margin-bottom: var(--space-3); }
+.mail-preview { border: 1px solid #305653; background: #153139; border-radius: 8px; padding: var(--space-2); }
+.mail-roster { margin-block: var(--space-2); }
+.mail-items { display: grid; gap: 8px; }
+.mail-panel .mail-actions { margin-block: var(--space-2); }
+.mail-actions [aria-pressed=true] { color: var(--accent); border-color: #47776b; }
+.mail-card { margin-block: var(--space-2); padding: var(--space-3); background: #162534; border: 1px solid var(--line); border-radius: 10px; }
+.mail-card > small { display: block; color: var(--quiet); font-size: 11px; margin-top: 5px; }
+.mail-id { color: var(--accent); font-size: 13px; overflow-wrap: anywhere; }
+.mail-text { margin-block: var(--space-2); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.6; }
+.mail-replies { margin-block: var(--space-2); border-left: 2px solid #47776b; padding-inline-start: 10px; }
+.mail-replies li { padding-block: 3px; font-size: 13px; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.mail-compose { margin-top: var(--space-3); border-top: 1px solid var(--line); padding-top: var(--space-3); }
+@media (max-width: 640px) {
+  .topbar nav { grid-template-columns: .8fr 1fr 1.45fr .8fr .8fr .8fr .9fr; }
+  .topbar nav a { font-size: 11px; }
+  .mail-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .mail-page textarea, .mail-page select, .mail-page input { font-size: 16px; }
+}
