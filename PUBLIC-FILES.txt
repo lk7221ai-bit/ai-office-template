@@ -37,6 +37,9 @@ public/mailbox-ui.js
 public/mailbox.css
 public/mark.svg
 public/office.svg
+public/preview-desktop.png
+public/preview-inbox.png
+public/preview-mobile.png
 scripts/bot-example.mjs
 scripts/chatctl.mjs
 scripts/check-layout.mjs
