@@ -4,6 +4,23 @@ GitHub：`lk7221ai-bit/ai-office-template` · [MIT 授權](LICENSE)。原生自�
 
 只有一位或兩位 Agent，也能先用本機定向收件匣。貼公開 repo URL 給你自己的 AI，或連同下方提示一併貼上。
 
+## 中控台實際畫面
+
+以下為公版 v0.4 本機介面的實際截圖，所有成員、裝置與任務均為合成示範資料。
+
+![AI 辦公室中控台桌面總覽](public/preview-desktop.png)
+
+<details>
+<summary>手機版與 Agent 收件匣</summary>
+
+<img src="public/preview-mobile.png" width="430" alt="手機版中控台">
+
+![Agent 定向收件、已讀與接班示範](public/preview-inbox.png)
+
+</details>
+
+畫面供參考；不表示已完成真實 Dot、Muse 或 Grok 的原生接線、自動通知或喚醒。
+
 > 請先讀 AGENTS.md、ONBOARDING.md 和 SHARE-READY.md。問我中控環境、人數、各位 Agent 的角色和授權，先用合成資料測試。我逐項同意後才建立本機房間和個別權限；以同一訊息 ID 檢查指定收件人、已讀、留言和接班。原生喚醒未驗證時請保留手動收件。請勿索取憑證、啟用外網或產生費用。
 
 執行 `./start.sh`，從「收件匣」預覽一人＋一位 Agent、Dot＋Dot、Dot＋Muse、Muse＋Muse或自訂組合。真實本機收發須由擁有者開啟本機模式並逐人授權。原生 Dot／Muse 自動喚醒待配置。

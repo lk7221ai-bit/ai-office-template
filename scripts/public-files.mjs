@@ -22,6 +22,13 @@ const checks = [
   ['non-local URL', /https?:\/\/(?!(?:www\.w3\.org\/2000\/svg\b|(?:127\.0\.0\.1|localhost)(?=[:/\s'"]|$)|[a-z0-9.-]+\.invalid\b))[a-z0-9.-]+\b/i]
 ];
 
+// Binary files remain forbidden except these individually reviewed, metadata-free demo screenshots.
+const approvedPreviewImages = new Map([
+  ['public/preview-desktop.png', 'a995122f192632158772226d7c4d6201ad52329c7b4010271697ded821d24e45'],
+  ['public/preview-mobile.png', 'b7804812ec0e832c9abf578c6eb09179ea8e2443da4d6c78da71210d43787027'],
+  ['public/preview-inbox.png', '059f3a012847ef2743426bbbd3dead9b4a064e5b924b73ca50c23d2d01c082d4'],
+]);
+
 const officialSources = new Set(['public/connection-catalog.js', 'CONNECTIONS.md', 'SHARE-READY.md']);
 const officialHosts = new Set([
   'nodejs.org', 'git-scm.com', 'login.tailscale.com', 'tailscale.com',
@@ -76,9 +83,14 @@ async function inspect(paths) {
   const hashes = [];
   for (const path of paths) {
     const bytes = await readFile(join(root, path));
-    const content = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-    for (const flag of sourceFlags(content, path)) failures.push(path + ' · ' + flag);
-    hashes.push(createHash('sha256').update(bytes).digest('hex') + '  ' + path);
+    const digest = createHash('sha256').update(bytes).digest('hex');
+    if (approvedPreviewImages.has(path)) {
+      if (digest !== approvedPreviewImages.get(path)) failures.push(path + ' · unreviewed preview image');
+    } else {
+      const content = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      for (const flag of sourceFlags(content, path)) failures.push(path + ' · ' + flag);
+    }
+    hashes.push(digest + '  ' + path);
   }
   if (failures.length) throw Error(failures.join('\n'));
   return hashes.join('\n') + '\n';
